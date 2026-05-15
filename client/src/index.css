@@ -1,0 +1,395 @@
+/* Election-grade typeface for headlines and a refined body face */
+@import url("https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&family=Inter:wght@400;500;600;700&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Palette ──────────────────────────────────────────────────────────
+   The site is a professional, election-grade light theme. Tokens here
+   are the source of truth — components reference them via CSS variables
+   so we don't sprinkle hex values across files.                        */
+:root {
+  color-scheme: light;
+  --ink: #0b1733;          /* primary text — deep navy */
+  --ink-soft: #324063;     /* secondary text */
+  --ink-muted: #6b7896;    /* tertiary text */
+  --paper: #ffffff;        /* card surface */
+  --canvas: #faf7f1;       /* page background — warm parchment */
+  --canvas-2: #f3eee2;     /* alt surface */
+  --rule: #e6e1d3;         /* borders */
+  --rule-strong: #c9c2af;  /* stronger borders */
+  --accent: #0e7490;       /* institutional teal */
+  --accent-soft: #cffafe;
+  --gold: #a07a2a;         /* official gold */
+  --gold-soft: #f3e6c4;
+  --crimson: #9b2c2c;
+  --emerald: #047857;
+  --emerald-soft: #d1fae5;
+  --amber-deep: #b45309;
+  --amber-soft: #fef3c7;
+  --shadow-soft: 0 1px 2px rgba(11, 23, 51, 0.04), 0 4px 16px rgba(11, 23, 51, 0.04);
+  --shadow-card: 0 1px 2px rgba(11, 23, 51, 0.05), 0 8px 24px rgba(11, 23, 51, 0.06);
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+html {
+  background: var(--canvas);
+}
+
+body {
+  font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
+  color: var(--ink);
+  background:
+    radial-gradient(900px 380px at 12% -5%, rgba(160, 122, 42, 0.07), transparent 70%),
+    radial-gradient(800px 420px at 100% 110%, rgba(14, 116, 144, 0.05), transparent 70%),
+    var(--canvas);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Subtle paper texture under the canvas */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(rgba(11, 23, 51, 0.025) 1px, transparent 1px);
+  background-size: 4px 4px;
+  opacity: 0.4;
+  z-index: 0;
+}
+#root { position: relative; z-index: 1; }
+
+@layer components {
+  /* ─── Surfaces ─────────────────────────────────────────────────── */
+  .glass {
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    border-radius: 14px;
+    box-shadow: var(--shadow-soft);
+    padding: 20px;
+    color: var(--ink);
+  }
+
+  /* ─── Buttons ─────────────────────────────────────────────────── */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg
+           px-4 py-2 font-semibold text-sm transition;
+    letter-spacing: 0.01em;
+  }
+  .btn-primary {
+    @apply btn;
+    background: var(--ink);
+    color: #fff;
+    box-shadow: 0 1px 0 rgba(255,255,255,0.1) inset, 0 1px 2px rgba(11,23,51,0.18);
+  }
+  .btn-primary:hover {
+    background: #18254a;
+  }
+  .btn-primary:disabled {
+    background: #93a0b8;
+    cursor: not-allowed;
+    box-shadow: none;
+  }
+  .btn-ghost {
+    @apply btn;
+    background: var(--paper);
+    color: var(--ink);
+    border: 1px solid var(--rule);
+  }
+  .btn-ghost:hover {
+    background: var(--canvas-2);
+    border-color: var(--rule-strong);
+  }
+
+  /* ─── Inputs ─────────────────────────────────────────────────── */
+  .input {
+    @apply w-full rounded-lg px-3.5 py-2.5 text-sm;
+    background: var(--paper);
+    color: var(--ink);
+    border: 1px solid var(--rule);
+    transition: border-color .15s, box-shadow .15s;
+  }
+  .input::placeholder { color: var(--ink-muted); }
+  .input:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(14, 116, 144, 0.12);
+  }
+
+  /* ─── Typography ─────────────────────────────────────────────── */
+  .headline {
+    font-family: "Source Serif 4", Georgia, serif;
+    color: var(--ink);
+    font-weight: 600;
+    font-size: 2rem;
+    line-height: 1.1;
+    letter-spacing: -0.012em;
+  }
+  @media (min-width: 768px) { .headline { font-size: 2.4rem; } }
+
+  .section-title {
+    font-family: "Source Serif 4", Georgia, serif;
+    color: var(--ink);
+    font-weight: 600;
+    font-size: 1.35rem;
+    letter-spacing: -0.005em;
+  }
+  .kicker {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    color: var(--gold);
+    font-weight: 700;
+  }
+
+  /* ─── Banner / hero card ─────────────────────────────────────── */
+  .official-banner {
+    @apply flex flex-wrap items-start justify-between gap-4 rounded-2xl p-6;
+    background:
+      linear-gradient(180deg, #ffffff, var(--canvas-2));
+    border: 1px solid var(--rule);
+    box-shadow: var(--shadow-soft);
+    position: relative;
+    overflow: hidden;
+  }
+  .official-banner::before {
+    content: "";
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(160, 122, 42, 0.16), transparent 35%);
+    pointer-events: none;
+  }
+  .official-banner::after {
+    /* slim gold rule along the top */
+    content: "";
+    position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+
+  /* ─── Election card ──────────────────────────────────────────── */
+  .election-card {
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    border-radius: 14px;
+    padding: 18px;
+    transition: border-color .15s, box-shadow .15s, transform .15s;
+    box-shadow: var(--shadow-soft);
+  }
+  .election-card:hover {
+    border-color: var(--rule-strong);
+    box-shadow: var(--shadow-card);
+  }
+  .election-card.tied {
+    border-color: var(--amber-deep);
+    background: #fffaf0;
+  }
+
+  /* ─── Metric tile ────────────────────────────────────────────── */
+  .metric {
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    border-radius: 12px;
+    padding: 12px;
+  }
+  .metric-label {
+    font-size: 10.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--ink-muted);
+    font-weight: 600;
+  }
+  .metric-value {
+    font-family: "Source Serif 4", Georgia, serif;
+    color: var(--ink);
+    font-size: 1.35rem;
+    line-height: 1.2;
+    font-weight: 600;
+    margin-top: 2px;
+  }
+
+  /* ─── Badges ─────────────────────────────────────────────────── */
+  .badge {
+    @apply inline-flex items-center gap-1.5 rounded-full px-2.5 py-1
+           text-[11px] font-semibold;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    border: 1px solid transparent;
+  }
+  .badge-live    { background: var(--emerald-soft); color: var(--emerald); border-color: rgba(4,120,87,0.25); }
+  .badge-closed  { background: #eef0f4;            color: #475569;       border-color: #d8dde6; }
+  .badge-pending { background: #e0f2fe;            color: #075985;       border-color: #bae6fd; }
+  .badge-amber   { background: var(--amber-soft);  color: var(--amber-deep); border-color: rgba(180,83,9,0.25); }
+  .badge-verified{ background: var(--accent-soft); color: var(--accent); border-color: rgba(14,116,144,0.25); }
+  .badge-gold    { background: var(--gold-soft);   color: var(--gold);   border-color: rgba(160,122,42,0.35); }
+
+  .live-dot {
+    display: inline-block;
+    width: 7px; height: 7px;
+    border-radius: 999px;
+    background: var(--emerald);
+    box-shadow: 0 0 0 0 rgba(4, 120, 87, 0.5);
+    animation: livepulse 1.6s ease-out infinite;
+  }
+  @keyframes livepulse {
+    0%   { box-shadow: 0 0 0 0 rgba(4, 120, 87, 0.5); }
+    70%  { box-shadow: 0 0 0 8px rgba(4, 120, 87, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(4, 120, 87, 0); }
+  }
+
+  /* ─── Re-election panel ──────────────────────────────────────── */
+  .reelection-panel {
+    background:
+      linear-gradient(180deg, #fffaf0 0%, #fff7e6 100%);
+    border: 1.5px solid var(--amber-deep);
+    border-radius: 16px;
+    padding: 22px;
+    position: relative;
+    box-shadow: var(--shadow-card);
+  }
+  .reelection-panel::before {
+    content: "";
+    position: absolute;
+    top: -1px; left: -1px; right: -1px;
+    height: 4px;
+    border-radius: 16px 16px 0 0;
+    background: linear-gradient(90deg, var(--gold), var(--amber-deep), var(--gold));
+  }
+
+  .seal {
+    width: 48px; height: 48px;
+    border-radius: 999px;
+    display: grid; place-items: center;
+    background: linear-gradient(180deg, var(--gold-soft), #f1dfa4);
+    border: 1px solid rgba(160, 122, 42, 0.45);
+    color: var(--gold);
+  }
+
+  /* ─── Misc ───────────────────────────────────────────────────── */
+  .chip {
+    @apply badge badge-verified;
+  }
+  .hash {
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-size: 11.5px;
+    word-break: break-all;
+    color: var(--accent);
+  }
+  .stat {
+    @apply metric;
+  }
+}
+
+/* ─── Dark-utility remap ─────────────────────────────────────────────
+   Existing pages use Tailwind utilities like text-white, bg-white/5,
+   border-white/10 etc. that were authored for the old dark theme. We
+   remap them on .light (which is always present) so pages render
+   correctly without sweeping every file. Higher specificity than the
+   raw utility, no !important required.                                */
+html.light .text-white            { color: var(--ink); }
+html.light .text-white\/95        { color: var(--ink); }
+html.light .text-white\/80        { color: var(--ink-soft); }
+html.light .text-white\/70        { color: var(--ink-soft); }
+html.light .text-current\/80      { color: var(--ink-soft); }
+html.light .text-slate-400        { color: var(--ink-muted); }
+html.light .text-slate-300        { color: var(--ink-soft); }
+html.light .text-slate-300\/80    { color: var(--ink-soft); }
+html.light .text-slate-300\/70    { color: var(--ink-muted); }
+html.light .text-yellow-300       { color: var(--gold); }
+html.light .text-emerald-300      { color: var(--emerald); }
+html.light .text-emerald-400      { color: var(--emerald); }
+html.light .text-amber-200        { color: var(--amber-deep); }
+html.light .text-amber-300        { color: var(--amber-deep); }
+html.light .text-red-300          { color: var(--crimson); }
+html.light .text-red-200          { color: var(--crimson); }
+
+html.light .bg-white\/5,
+html.light .bg-white\/\[0\.01\],
+html.light .bg-white\/\[0\.03\],
+html.light .bg-white\/\[0\.04\],
+html.light .bg-white\/\[0\.05\],
+html.light .bg-white\/\[0\.06\] { background-color: var(--canvas-2); }
+html.light .bg-white\/10        { background-color: var(--canvas-2); }
+html.light .bg-brand-deep\/70   { background-color: rgba(255, 255, 255, 0.92); backdrop-filter: blur(8px); }
+html.light .bg-brand-deep       { background-color: var(--paper); }
+html.light .bg-brand-navy       { background-color: var(--paper); }
+
+html.light .border-white\/5     { border-color: var(--rule); }
+html.light .border-white\/10    { border-color: var(--rule); }
+html.light .border-white\/15    { border-color: var(--rule); }
+html.light .border-white\/20    { border-color: var(--rule-strong); }
+html.light .placeholder-white\/40::placeholder { color: var(--ink-muted); }
+
+/* Opacity helpers default to whiter on dark; reset on light */
+html.light .opacity-60 { opacity: 1; color: var(--ink-muted); }
+html.light .opacity-70 { opacity: 1; color: var(--ink-soft); }
+html.light .opacity-80 { opacity: 1; color: var(--ink); }
+html.light .opacity-90 { opacity: 1; color: var(--ink); }
+
+/* Translucent accents shouldn't be fully overridden — keep visual hue
+   but bump contrast for light bg */
+html.light .bg-brand-cyan\/15  { background-color: var(--accent-soft); }
+html.light .bg-brand-cyan\/10  { background-color: var(--accent-soft); }
+html.light .bg-brand-gold\/10  { background-color: var(--gold-soft); }
+html.light .bg-brand-gold\/15  { background-color: var(--gold-soft); }
+html.light .bg-amber-300\/10,
+html.light .bg-amber-300\/15,
+html.light .bg-amber-400\/\[0\.06\],
+html.light .bg-amber-700\/\[0\.02\] { background-color: var(--amber-soft); }
+html.light .bg-emerald-400\/10,
+html.light .bg-emerald-400\/\[0\.06\] { background-color: var(--emerald-soft); }
+html.light .bg-red-500\/10     { background-color: #fee2e2; }
+html.light .border-emerald-300\/30,
+html.light .border-emerald-400\/40 { border-color: rgba(4,120,87,0.4); }
+html.light .border-amber-300\/40,
+html.light .border-amber-300\/30 { border-color: rgba(180,83,9,0.4); }
+html.light .border-brand-cyan\/30,
+html.light .border-brand-cyan\/40 { border-color: rgba(14,116,144,0.4); }
+html.light .border-brand-gold\/30,
+html.light .border-brand-gold\/40 { border-color: rgba(160,122,42,0.4); }
+html.light .border-red-400\/30,
+html.light .border-red-500\/30 { border-color: rgba(155,44,44,0.4); }
+
+/* Recharts tooltip override is inline-styled with dark colors. Hard to
+   address without touching every chart — instead, override via CSS. */
+html.light .recharts-tooltip-wrapper > .recharts-default-tooltip,
+html.light .recharts-tooltip-wrapper > div {
+  background-color: var(--paper) !important;
+  border: 1px solid var(--rule) !important;
+  color: var(--ink) !important;
+  border-radius: 10px !important;
+}
+
+/* Nav links */
+.nav-link {
+  color: var(--ink-soft);
+}
+.nav-link:hover {
+  background: var(--canvas-2);
+  color: var(--ink);
+}
+.nav-link-active {
+  background: rgba(14, 116, 144, 0.08);
+  color: var(--accent);
+}
+
+/* Animated grid background — soft amber, used on hero */
+.grid-bg {
+  background-image:
+    linear-gradient(rgba(160, 122, 42, 0.10) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(160, 122, 42, 0.10) 1px, transparent 1px);
+  background-size: 40px 40px;
+  mask-image: radial-gradient(ellipse at center, black 50%, transparent 80%);
+}
+
+/* Make the metric icon row contrast clean on light */
+html.light .metric .text-slate-400 { color: var(--ink-muted); }
+
+/* Tables on light */
+html.light table { color: var(--ink); }
+html.light thead.text-xs.opacity-60 { color: var(--ink-muted); }

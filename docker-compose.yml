@@ -1,0 +1,16 @@
+version: "3.9"
+
+services:
+  mongo:
+    image: mongo:7
+    container_name: votechain-mongo
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo-data:/data/db
+    environment:
+      MONGO_INITDB_DATABASE: votechain
+
+volumes:
+  mongo-data:
